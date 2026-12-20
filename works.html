@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С чего я начинала — лабораторные работы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--bg:#fff7fa;--bg-2:#ffedf3;--surface:#fffdfd;--surface-2:#ffe5ee;--line:rgba(133,55,83,.13);--accent:#ee9fb6;--accent-2:#c9577d;--glow:rgba(220,112,151,.32);--text:#2a1a22;--text-2:rgba(42,26,34,.68);--text-3:rgba(42,26,34,.45);--bs-body-font-family:"Cormorant Garamond",Georgia,serif;--bs-body-bg:var(--bg);--bs-body-color:var(--text);--bs-body-font-size:1.12rem;--bs-link-color-rgb:201,87,125;--card-h:clamp(360px,62vh,490px);--title-top:78px}
+*{box-sizing:border-box}body{font-weight:500;margin:0;background:var(--bg);color:var(--text)}h1,h2,h3{font-family:"Playfair Display",Georgia,serif}html{scroll-behavior:smooth}
+.lab-nav{background:rgba(255,253,253,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 10px 28px -20px var(--glow)}
+.lab-nav .nav-link,.lab-nav .back-link{color:var(--text);font-weight:700;font-size:1.05rem}
+.lab-nav .nav-link:hover,.lab-nav .nav-link.active,.lab-nav .back-link:hover{color:var(--accent-2)}
+.back-link{text-decoration:none;padding:.45rem 0;margin-right:1.1rem;white-space:nowrap}
+#works{min-height:100svh;max-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding-top:var(--title-top);padding-bottom:8px;background:radial-gradient(ellipse 80% 50% at 10% 20%,rgba(255,214,228,.55),transparent 55%),radial-gradient(ellipse 70% 45% at 90% 80%,rgba(255,196,214,.4),transparent 50%),linear-gradient(165deg,#fff9fb 0%,#ffe8f1 42%,#fff5f9 100%);position:relative;overflow:hidden}
+#works .container{position:relative;z-index:1;width:100%;max-width:1140px;display:flex;flex-direction:column;flex:1;min-height:0;padding-top:0}
+/* второй заголовок выше — меньше отступ сверху */
+#choose{background:linear-gradient(180deg,#ffedf3 0%,#fff7fa 100%);padding-top:36px;padding-bottom:clamp(48px,6vw,80px)}
+#choose .container{padding-top:0}
+.section-title{font-size:clamp(2rem,4.2vw,3.1rem);text-align:center;margin:0 0 .55rem;line-height:1.08}
+.section-lead{text-align:center;color:var(--text-2);max-width:48ch;margin:0 auto 1.2rem;font-size:1.1rem;line-height:1.45}
+.lab-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:380px;margin:0 auto .55rem}
+.lab-stat{background:rgba(255,253,253,.9);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;box-shadow:0 10px 22px -18px var(--glow)}
+.lab-stat strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.25rem,2.3vw,1.55rem);color:var(--accent-2);line-height:1;margin-bottom:3px}
+.lab-stat span{font-size:.82rem;color:var(--text-3)}
+.lab-carousel{width:100%;max-width:1100px;margin:0 auto;padding-inline:clamp(24px,2.5vw,36px)}
+#labCarousel .carousel-inner{overflow:hidden}
+.lab-card{background:rgba(255,253,253,.97);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 52px -30px var(--glow);height:var(--card-h);min-height:var(--card-h);max-height:var(--card-h);display:flex;flex-direction:column}
+.lab-card-top{height:7px;flex:none;background:linear-gradient(90deg,#f7c4d4,var(--accent-2),#f3c1d0);background-size:200% 100%;animation:barShift 8s linear infinite}
+@keyframes barShift{to{background-position:200% 0}}
+.lab-body{padding:clamp(18px,2.5vw,32px) clamp(22px,3vw,40px);text-align:center;display:flex;flex-direction:column;flex:1;align-items:center;min-height:0;overflow:auto}
+.lab-num{display:inline-block;margin-bottom:.45rem;padding:.28rem 1rem;border-radius:999px;background:var(--surface-2);color:var(--accent-2);font-weight:700;letter-spacing:.04em;font-size:.95rem;border:1px solid rgba(201,87,125,.18)}
+.lab-body h3{font-size:clamp(1.55rem,2.9vw,2.15rem);margin:0 0 .4rem;line-height:1.2}
+.lab-body p{color:var(--text-2);margin:0 auto .7rem;max-width:62ch;line-height:1.55;font-size:clamp(1.2rem,1.95vw,1.42rem)}
+.lab-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 .75rem}
+.lab-tags span{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.82rem;color:var(--accent-2);font-family:"Special Elite",monospace}
+.lab-body .btn-rose{margin-top:auto}
+.btn-rose{--bs-btn-bg:var(--accent-2);--bs-btn-border-color:var(--accent-2);--bs-btn-color:#fff;--bs-btn-hover-bg:#b44a6c;--bs-btn-hover-border-color:#b44a6c;--bs-btn-hover-color:#fff;--bs-btn-active-bg:#a3425f;--bs-btn-active-border-color:#a3425f;--bs-btn-border-radius:999px;--bs-btn-padding-x:1.5rem;--bs-btn-padding-y:.6rem;font-weight:700;font-size:1.05rem;box-shadow:0 10px 22px -12px var(--glow)}
+.carousel-control-prev,.carousel-control-next{width:48px;opacity:1}
+.carousel-control-prev-icon,.carousel-control-next-icon{width:1.9rem;height:1.9rem;filter:invert(42%) sepia(40%) saturate(1100%) hue-rotate(300deg)}
+.carousel-indicators{position:static;margin:.55rem 0 0;gap:5px}
+.carousel-indicators [data-bs-target]{width:9px;height:9px;border-radius:50%;background-color:var(--accent-2);opacity:.3}
+.carousel-indicators .active{opacity:1;transform:scale(1.12)}
+.lab-progress{max-width:1100px;margin:.4rem auto 0;padding-inline:clamp(24px,2.5vw,36px)}
+.progress{height:7px;background:rgba(255,229,238,.85);border-radius:999px;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .35s ease}
+#labCounter{text-align:center;color:var(--text-3);margin:.35rem 0 0;font-size:.9rem;font-family:"Special Elite",monospace}
+.lab-hint{text-align:center;margin-top:3px;font-size:.82rem;color:var(--text-3)}
+.lab-hint kbd{display:inline-block;padding:2px 7px;border-radius:5px;border:1px solid var(--line);background:#fff;font-family:"Special Elite",monospace;font-size:.78rem;color:var(--accent-2)}
+.choose-card{max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 22px 46px -30px var(--glow)}
+.dropdown-menu{--bs-dropdown-link-active-bg:var(--accent-2);--bs-dropdown-link-hover-bg:var(--surface-2);--bs-dropdown-border-radius:16px;min-width:min(92vw,400px);padding:.6rem;box-shadow:0 22px 50px -28px var(--glow)}
+.dropdown-item{border-radius:11px;padding:.55rem .9rem;white-space:normal;font-weight:600}
+.dropdown-item:active{color:#fff}
+.site-footer{background:#241520;color:rgba(255,255,255,.82);padding:clamp(32px,4vw,48px) 0 22px;position:relative}
+.site-footer::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent)}
+.site-footer .footer-inner{max-width:1100px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+.site-footer .footer-brand{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;font-weight:800;color:#fff;margin:0 0 8px}
+.site-footer .footer-brand span{color:var(--accent)}
+.site-footer .footer-text{margin:0;font-size:.92rem;line-height:1.5;color:rgba(255,255,255,.6);max-width:34ch}
+.site-footer .footer-title{font-family:"Special Elite",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.site-footer .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.site-footer .footer-links a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.92rem}
+.site-footer .footer-links a:hover{color:var(--accent)}
+.site-footer .footer-bottom{max-width:1100px;margin:18px auto 0;padding:12px 20px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:rgba(255,255,255,.45)}
+@media (max-width:767.98px){#works{max-height:none;min-height:auto;overflow:visible;padding-bottom:28px;padding-top:64px}#choose{padding-top:28px}:root{--card-h:auto}.lab-card{height:auto;min-height:320px;max-height:none}.lab-carousel{padding-inline:28px}.carousel-control-prev,.carousel-control-next{width:30px}.site-footer .footer-inner{grid-template-columns:1fr}.lab-hint{display:none}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md fixed-top lab-nav">
+  <div class="container">
+    <a class="back-link" href="index.html">← Вернуться на сайт</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#labNav" aria-controls="labNav" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="labNav">
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link active" href="#works">Работы</a></li></ul>
+      <ul class="navbar-nav ms-md-auto"><li class="nav-item"><a class="nav-link" href="#choose" id="chooseLink">Выбрать лабораторную работу</a></li></ul>
+    </div>
+  </div>
+</nav>
+<section id="works">
+  <div class="container">
+    <h1 class="section-title">Посмотрите, с чего я начинала</h1>
+    <div class="lab-stats" aria-label="Краткая статистика">
+      <div class="lab-stat"><strong id="statCount">11</strong><span>лабораторных работ</span></div>
+      <div class="lab-stat"><strong>HTML→JS</strong><span>путь обучения</span></div>
+    </div>
+    <div class="lab-carousel">
+      <div id="labCarousel" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-inner" id="labSlides"></div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#labCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Предыдущая</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#labCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Следующая</span></button>
+        <div class="carousel-indicators" id="labIndicators"></div>
+      </div>
+    </div>
+    <div class="lab-progress">
+      <div class="progress" role="progressbar" aria-label="Позиция в карусели"><div class="progress-bar" id="labProgress" style="width:0%"></div></div>
+      <p id="labCounter"></p>
+      <p class="lab-hint">Клавиши <kbd>←</kbd> <kbd>→</kbd> листают работы</p>
+    </div>
+  </div>
+</section>
+<section id="choose">
+  <div class="container text-center">
+    <h2 class="section-title">Выбрать лабораторную работу</h2>
+      <div class="choose-card">
+      <div class="dropdown d-grid">
+        <button class="btn btn-rose btn-lg dropdown-toggle" type="button" id="labDropdownBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Список лабораторных работ</button>
+        <ul class="dropdown-menu text-start w-100" id="labMenu" aria-labelledby="labDropdownBtn"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><p class="footer-brand">Alina<span>.</span></p><p class="footer-text">Начинающий веб-дизайнер и фронтенд-разработчик из Минска. Учебные проекты и первые шаги в вёрстке.</p></div>
+    <div><p class="footer-title">Навигация</p><ul class="footer-links"><li><a href="index.html">Главная</a></li><li><a href="index.html#about">Обо мне</a></li><li><a href="index.html#work">Игры</a></li><li><a href="#works">Работы</a></li><li><a href="index.html#contact">Заявка</a></li></ul></div>
+    <div><p class="footer-title">Контакты</p><ul class="footer-links"><li><a href="https://t.me/Alinkktix" target="_blank" rel="noopener">Telegram @Alinkktix</a></li><li><a href="mailto:alinkktix27@gmail.com">alinkktix27@gmail.com</a></li><li><a href="https://instagram.com/alinkktix_" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Алина · Минск</span><span>С чего я начинала · 11 работ</span></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+$(function(){
+  var works=[
+    {id:"1",short:"ЛР 1 — Знакомство с HTML",title:"Знакомство с HTML",text:"Самые первые страницы на чистом HTML без CSS. Сделала блок про обязанности кота и короткий рассказ о родном городе: заголовки разных уровней, маркированные и нумерованные списки, ссылки, картинки и горизонтальные линии. Так я училась собирать структуру страницы с нуля.",tags:["HTML","Семантика","Списки"],url:"https://alinka-27.github.io/lr-1/"},
+    {id:"2-3",short:"ЛР 2–3 — Вёрстка таблицами. Вёрстка DIV",title:"Вёрстка таблицами. Вёрстка DIV",text:"Сравнила вёрстку через таблицы и через блоки. В одной части — таблица сравнения автомобилей, в другой — страница на семантических тегах: details, figure, aside и progress. Поняла, когда удобнее таблица, а когда современная блочная разметка.",tags:["Tables","DIV","Semantic"],url:"https://alinka-27.github.io/Lab-2-3/"},
+    {id:"4",short:"ЛР 4 — Селекторы CSS",title:"Селекторы CSS",text:"Всё оформление — только через CSS-селекторы, без лишних классов где можно. Разобрала потомков, соседей, псевдоклассы и собрала первую секцию сайта-визитки: цвета, отступы, акцент на заголовках.",tags:["CSS","Selectors","Визитка"],url:"https://alinka-27.github.io/Laboratorka-4/"},
+    {id:"5",short:"ЛР 5 — Позиционирование и Flexbox",title:"Позиционирование и Flexbox",text:"Освоила static, relative, absolute, fixed и z-index. Плюс секция «Мои достижения» на Flexbox: карточки аккуратно выстраиваются в ряд на десктопе и перестраиваются столбиком на телефоне.",tags:["Flexbox","Position","Адаптив"],url:"https://alinka-27.github.io/Lab-5.-/"},
+    {id:"6",short:"ЛР 6 — Сетка CSS Grid",title:"Сетка CSS Grid",text:"Собрала сложную сетку с именованными областями grid-template-areas. Сделала адаптивную секцию технологий: на широком экране — несколько колонок, на узком — одна, без ломки макета.",tags:["Grid","Areas","Layout"],url:"https://alinka-27.github.io/Lab-6.-/"},
+    {id:"7",short:"ЛР 7 — Простые скрипты",title:"Простые скрипты",text:"Первые шаги в JavaScript: числа, строки, булевы значения, объекты и массивы. Писала небольшие функции, использовала forEach и map, чтобы понять, как данные живут в коде и меняются.",tags:["JS","Functions","Arrays"],url:"https://alinka-27.github.io/lr-7/"},
+    {id:"8",short:"ЛР 8 — Работа с DOM",title:"Работа с DOM",text:"Список задач: добавление, удаление, фильтр и сохранение в localStorage. Плюс бургер-меню. Училась находить элементы, слушать события и обновлять страницу без перезагрузки.",tags:["DOM","localStorage","To-Do"],url:"https://alinka-27.github.io/lr-8.-/"},
+    {id:"9",short:"ЛР 9 — Асинхронный JavaScript",title:"Асинхронный JavaScript",text:"async/await и fetch к открытым API: данные приходят с сервера и показываются на странице. Добавила форму обратной связи — практика работы с асинхронным кодом и ответами сервера.",tags:["async/await","fetch","API"],url:"https://alinka-27.github.io/lab-9.o/"},
+    {id:"10",short:"ЛР 10 — jQuery",title:"Знакомство с jQuery",text:"Селекторы и события jQuery: смена текста, раскраска списка, проверка полей формы и приветствие без перезагрузки. Увидела, как короче пишутся привычные DOM-операции.",tags:["jQuery","Events","Forms"],url:"https://alinka-27.github.io/lr-10/"},
+    {id:"11",short:"ЛР 11 — Адаптивная вёрстка с Bootstrap",title:"Адаптивная вёрстка с Bootstrap",text:"Сетка Bootstrap из четырёх блоков: на большом экране в ряд, на планшете и телефоне — компактнее. Баннер уходит наверх, отступы и колонки перестраиваются через готовые классы фреймворка.",tags:["Bootstrap","Grid","Responsive"],url:"https://alinka-27.github.io/Lr-11/"}
+  ];
+  $("#statCount").text(works.length);
+  $.each(works,function(i,w){
+    var $tags=$('<div class="lab-tags"></div>');
+    (w.tags||[]).forEach(function(t){$tags.append($("<span></span>").text(t));});
+    var $slide=$('<div class="carousel-item"></div>').toggleClass("active",i===0).append(
+      $('<div class="lab-card"></div>').append(
+        $('<div class="lab-card-top"></div>'),
+        $('<div class="lab-body"></div>').append(
+          $('<div class="lab-num"></div>').text("ЛР "+w.id.replace("-","–")),
+          $("<h3></h3>").text(w.title),
+          $("<p></p>").text(w.text),
+          $tags,
+          $('<a class="btn btn-rose" target="_blank" rel="noopener"></a>').attr("href",w.url).text("Открыть работу ↗")
+        )
+      )
+    );
+    $("#labSlides").append($slide);
+    $("#labIndicators").append($('<button type="button" data-bs-target="#labCarousel"></button>').attr({"data-bs-slide-to":i,"aria-label":"Работа "+(i+1)}).toggleClass("active",i===0));
+    $("#labMenu").append($("<li></li>").append($('<a class="dropdown-item" target="_blank" rel="noopener"></a>').attr("href",w.url).text(w.short)));
+  });
+  var $car=$("#labCarousel");
+  var carousel=bootstrap.Carousel.getOrCreateInstance($car[0],{interval:false,wrap:true});
+  function sync(i){$("#labProgress").css("width",((i+1)/works.length*100)+"%");$("#labCounter").text("Работа "+(i+1)+" из "+works.length);}
+  $car.on("slid.bs.carousel",function(e){sync(e.to);});
+  sync(0);
+  $(document).on("keydown",function(e){
+    if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;
+    if(e.key==="ArrowRight")carousel.next();
+    if(e.key==="ArrowLeft")carousel.prev();
+  });
+  var dropdown=bootstrap.Dropdown.getOrCreateInstance($("#labDropdownBtn")[0]);
+  $('.lab-nav a[href^="#"]').on("click",function(e){
+    e.preventDefault();
+    var target=$(this.hash);
+    var menu=$("#labNav");
+    if(menu.hasClass("show"))bootstrap.Collapse.getOrCreateInstance(menu[0]).hide();
+    $("html, body").animate({scrollTop:target.offset().top},450,function(){if(target.is("#choose"))dropdown.show();});
+  });
+  $(window).on("scroll",function(){
+    var mid=$(window).scrollTop()+$(window).height()/2;
+    var id=mid>=$("#choose").offset().top?"#choose":"#works";
+    $('.lab-nav .nav-link').each(function(){$(this).toggleClass("active",$(this).attr("href")===id);});
+  });
+});
+</script>
+</body>
+</html>
